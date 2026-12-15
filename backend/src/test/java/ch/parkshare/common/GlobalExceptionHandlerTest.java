@@ -44,10 +44,27 @@ class GlobalExceptionHandlerTest {
     }
 
     @Test
-    void ungueltigesJsonLiefert400() throws Exception {
+    void ungueltigesJsonLiefert400AufDeutsch() throws Exception {
         mockMvc.perform(post("/test/validierung").contentType(MediaType.APPLICATION_JSON).content("{kaputt"))
                 .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.status").value(400));
+                .andExpect(jsonPath("$.detail").value("Die Anfrage enthält ungültiges JSON oder einen ungültigen Wert."));
+    }
+
+    @Test
+    void springStandardfehlerHabenDeutscheMeldungen() throws Exception {
+        mockMvc.perform(get("/test/zahl/abc"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.detail").value("Der Wert abc ist für id ungültig."));
+        mockMvc.perform(post("/test/fehler/x"))
+                .andExpect(status().isMethodNotAllowed())
+                .andExpect(jsonPath("$.detail").value("Die Methode POST wird hier nicht unterstützt."));
+        mockMvc.perform(post("/test/validierung").contentType(MediaType.TEXT_PLAIN).content("x"))
+                .andExpect(status().isUnsupportedMediaType())
+                .andExpect(jsonPath("$.detail").value(
+                        "Der Content-Type text/plain wird nicht unterstützt, bitte application/json verwenden."));
+        mockMvc.perform(get("/gibt-es-nicht"))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.detail").value("Diese Adresse gibt es nicht."));
     }
 
     @Test
@@ -81,6 +98,10 @@ class GlobalExceptionHandlerTest {
 
         @PostMapping("/test/validierung")
         void validierung(@Valid @RequestBody TestRequest request) {
+        }
+
+        @GetMapping("/test/zahl/{id}")
+        void zahl(@PathVariable Long id) {
         }
 
         @GetMapping("/test/fehler/{art}")
