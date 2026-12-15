@@ -66,7 +66,9 @@ public class ParkplatzService {
     }
 
     private Parkplatz ladeEigenenAktiven(Long benutzerId, Long id) {
-        Parkplatz parkplatz = ladeAktiven(id);
+        Parkplatz parkplatz = parkplatzRepository.findByIdMitSperre(id)
+                .filter(Parkplatz::isAktiv)
+                .orElseThrow(() -> new NotFoundException("Parkplatz nicht gefunden."));
         if (!parkplatz.gehoertZu(benutzerId)) {
             throw new ForbiddenException("Nur der Besitzer darf diesen Parkplatz ändern.");
         }

@@ -45,7 +45,7 @@ class ParkplatzServiceTest {
 
     @Test
     void besitzerKannBearbeiten() {
-        when(parkplatzRepository.findByIdAndAktivTrue(10L)).thenReturn(Optional.of(parkplatz));
+        when(parkplatzRepository.findByIdMitSperre(10L)).thenReturn(Optional.of(parkplatz));
 
         ParkplatzResponse antwort = service.bearbeiten(ANNA_ID, 10L, new ParkplatzRequest("Seestrasse", " ", "8002",
                 "Zürich", "", new BigDecimal("4.5"), null));
@@ -57,7 +57,7 @@ class ParkplatzServiceTest {
 
     @Test
     void fremderBenutzerDarfNichtBearbeiten() {
-        when(parkplatzRepository.findByIdAndAktivTrue(10L)).thenReturn(Optional.of(parkplatz));
+        when(parkplatzRepository.findByIdMitSperre(10L)).thenReturn(Optional.of(parkplatz));
 
         assertThatThrownBy(() -> service.bearbeiten(BEN_ID, 10L, new ParkplatzRequest("Seestrasse", null, "8002",
                 "Zürich", null, BigDecimal.ONE, null)))
@@ -66,7 +66,7 @@ class ParkplatzServiceTest {
 
     @Test
     void entfernenDeaktiviertNur() {
-        when(parkplatzRepository.findByIdAndAktivTrue(10L)).thenReturn(Optional.of(parkplatz));
+        when(parkplatzRepository.findByIdMitSperre(10L)).thenReturn(Optional.of(parkplatz));
 
         service.entfernen(ANNA_ID, 10L);
 
@@ -75,10 +75,21 @@ class ParkplatzServiceTest {
 
     @Test
     void fremderBenutzerDarfNichtEntfernen() {
-        when(parkplatzRepository.findByIdAndAktivTrue(10L)).thenReturn(Optional.of(parkplatz));
+        when(parkplatzRepository.findByIdMitSperre(10L)).thenReturn(Optional.of(parkplatz));
 
         assertThatThrownBy(() -> service.entfernen(BEN_ID, 10L)).isInstanceOf(ForbiddenException.class);
         assertThat(parkplatz.isAktiv()).isTrue();
+    }
+
+    @Test
+    void entfernterParkplatzKannNichtMehrBearbeitetWerden() {
+        parkplatz.deaktivieren();
+        when(parkplatzRepository.findByIdMitSperre(10L)).thenReturn(Optional.of(parkplatz));
+
+        assertThatThrownBy(() -> service.bearbeiten(ANNA_ID, 10L, new ParkplatzRequest("Seestrasse", null, "8002",
+                "Zürich", null, BigDecimal.ONE, null)))
+                .isInstanceOf(NotFoundException.class);
+        assertThat(parkplatz.isAktiv()).isFalse();
     }
 
     @Test
