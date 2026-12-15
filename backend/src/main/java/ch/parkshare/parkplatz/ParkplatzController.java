@@ -1,6 +1,7 @@
 package ch.parkshare.parkplatz;
 
 import ch.parkshare.auth.AktuelleBenutzerId;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.http.HttpStatus;
@@ -25,12 +26,14 @@ public class ParkplatzController {
         this.parkplatzService = parkplatzService;
     }
 
+    @SecurityRequirements
     @GetMapping
     public List<ParkplatzResponse> suche(@RequestParam(required = false) String ort,
                                          @RequestParam(required = false) String plz) {
         return parkplatzService.suche(ort, plz);
     }
 
+    @SecurityRequirements
     @GetMapping("/{id:\\d+}")
     public ParkplatzResponse findeAktiven(@PathVariable Long id) {
         return parkplatzService.findeAktiven(id);

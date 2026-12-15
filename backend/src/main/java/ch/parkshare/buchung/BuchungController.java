@@ -1,6 +1,7 @@
 package ch.parkshare.buchung;
 
 import ch.parkshare.auth.AktuelleBenutzerId;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.http.HttpStatus;
@@ -43,6 +44,7 @@ public class BuchungController {
         return buchungService.einnahmen(benutzerId, id);
     }
 
+    @SecurityRequirements
     @GetMapping("/parkplaetze/{id:\\d+}/belegung")
     public List<BelegungResponse> belegung(@PathVariable Long id) {
         return buchungService.belegung(id);

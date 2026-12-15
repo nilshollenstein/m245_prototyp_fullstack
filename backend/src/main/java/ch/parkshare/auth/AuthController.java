@@ -1,6 +1,7 @@
 package ch.parkshare.auth;
 
 import ch.parkshare.benutzer.BenutzerResponse;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -20,12 +21,14 @@ public class AuthController {
         this.authService = authService;
     }
 
+    @SecurityRequirements
     @PostMapping("/registrieren")
     @ResponseStatus(HttpStatus.CREATED)
     public AuthResponse registrieren(@Valid @RequestBody RegistrierenRequest request) {
         return authService.registrieren(request);
     }
 
+    @SecurityRequirements
     @PostMapping("/login")
     public AuthResponse login(@Valid @RequestBody LoginRequest request) {
         return authService.login(request);

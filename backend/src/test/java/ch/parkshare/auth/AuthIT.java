@@ -127,7 +127,14 @@ class AuthIT {
         mockMvc.perform(get("/v3/api-docs"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.components.securitySchemes.bearerAuth.scheme").value("bearer"))
-                .andExpect(jsonPath("$.paths['/api/auth/me'].get.parameters").doesNotExist());
+                .andExpect(jsonPath("$.paths['/api/auth/me'].get.parameters").doesNotExist())
+                .andExpect(jsonPath("$.paths['/api/auth/me'].get.security").doesNotExist())
+                .andExpect(jsonPath("$.paths['/api/auth/login'].post.security").isEmpty())
+                .andExpect(jsonPath("$.paths['/api/auth/registrieren'].post.security").isEmpty())
+                .andExpect(jsonPath("$.paths['/api/parkplaetze'].get.security").isEmpty())
+                .andExpect(jsonPath("$.paths['/api/parkplaetze'].post.security").doesNotExist())
+                .andExpect(jsonPath("$.paths['/api/parkplaetze/{id}'].get.security").isEmpty())
+                .andExpect(jsonPath("$.paths['/api/parkplaetze/{id}/belegung'].get.security").isEmpty());
     }
 
     private void registriereBenutzer(String email) throws Exception {
