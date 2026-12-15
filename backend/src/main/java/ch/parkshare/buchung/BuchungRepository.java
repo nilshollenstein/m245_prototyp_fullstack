@@ -19,10 +19,10 @@ public interface BuchungRepository extends JpaRepository<Buchung, Long> {
                                      @Param("startZeit") LocalDateTime startZeit,
                                      @Param("endZeit") LocalDateTime endZeit);
 
-    @EntityGraph(attributePaths = "parkplatz")
+    @EntityGraph(attributePaths = {"parkplatz", "mieter"})
     List<Buchung> findByMieterIdOrderByStartZeitDesc(Long mieterId);
 
-    @EntityGraph(attributePaths = "mieter")
+    @EntityGraph(attributePaths = {"parkplatz", "mieter"})
     List<Buchung> findByParkplatzIdOrderByStartZeitAsc(Long parkplatzId);
 
     List<Buchung> findByParkplatzIdAndEndZeitAfterOrderByStartZeitAsc(Long parkplatzId, LocalDateTime zeitpunkt);
