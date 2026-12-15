@@ -38,3 +38,58 @@ flowchart LR
 - **Backend (Spring Boot):** Enthält alle Geschäftslogik wie Login, Buchen, reservieren etc.
 - **Datenbank (PostgreSQL):** Speichert Benutzer, Parkplätze und Buchungen dauerhaft.
 
+## Datenmodell
+
+```mermaid
+erDiagram
+    BENUTZER ||--o{ PARKPLATZ : "vermietet"
+    BENUTZER ||--o{ BUCHUNG : "bucht"
+    PARKPLATZ ||--o{ BUCHUNG : "wird gebucht in"
+
+    BENUTZER {
+        bigint id PK
+        varchar email UK
+        varchar passwort_hash
+        varchar vorname
+        varchar nachname
+        timestamp erstellt_am
+    }
+
+    PARKPLATZ {
+        bigint id PK
+        bigint besitzer_id FK
+        varchar strasse
+        varchar hausnummer
+        varchar plz
+        varchar ort
+        varchar platznummer
+        decimal preis_pro_stunde
+        text beschreibung
+        boolean aktiv
+        timestamp erstellt_am
+    }
+
+    BUCHUNG {
+        bigint id PK
+        bigint parkplatz_id FK
+        bigint mieter_id FK
+        timestamp start_zeit
+        timestamp end_zeit
+        decimal gesamtpreis
+        timestamp erstellt_am
+    }
+```
+
+### Entitäten
+
+* Benutzer: Person mit Login. Kann Parkplätze vermieten und selbst buchen. Das Passwort wird nur als Hash gespeichert.
+* Parkplatz: Inserierter Parkplatz mit Adresse, Platznummer, Preis pro Stunde und Beschreibung. Gehört genau einem Benutzer.
+* Buchung: Verbindet einen Parkplatz mit einem Mieter für einen Zeitraum. Der Gesamtpreis wird beim Buchen berechnet, eine echte Zahlung gibt es nicht.
+
+### Beziehungen
+
+* Ein Benutzer kann keinen oder mehrere Parkplätze vermieten (1:n).
+* Ein Benutzer kann keine oder mehrere Buchungen machen (1:n).
+* Ein Parkplatz kann keine oder mehrere Buchungen haben (1:n).
+
+Wird ein Parkplatz entfernt, wird er nur auf `aktiv = false` gesetzt, damit alte Buchungen erhalten bleiben (Datenpersistenz). Die Einnahmen eines Parkplatzes sind die Summe von `gesamtpreis` seiner Buchungen und brauchen deshalb keine eigene Tabelle.
