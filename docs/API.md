@@ -375,7 +375,7 @@ Response `201` (`Buchung`):
 | Status | Wann |
 |---|---|
 | `201` | Gebucht |
-| `400` | Felder fehlen, `startZeit` liegt nicht in der Zukunft oder nicht vor `endZeit` |
+| `400` | Felder fehlen, `startZeit` liegt nicht in der Zukunft oder nicht vor `endZeit`, Gesamtpreis über 99 999 999.99 |
 | `401` | Nicht angemeldet |
 | `404` | Parkplatz unbekannt oder entfernt |
 | `409` | Eigener Parkplatz oder Überschneidung mit einer bestehenden Buchung |

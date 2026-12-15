@@ -21,6 +21,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class BuchungService {
 
     private static final BigDecimal MINUTEN_PRO_STUNDE = BigDecimal.valueOf(60);
+    private static final BigDecimal MAX_GESAMTPREIS = new BigDecimal("99999999.99");
 
     private final BuchungRepository buchungRepository;
     private final ParkplatzRepository parkplatzRepository;
@@ -56,8 +57,12 @@ public class BuchungService {
             throw new ConflictException("Der Parkplatz ist in diesem Zeitraum bereits gebucht.");
         }
 
+        BigDecimal gesamtpreis = berechnePreis(parkplatz.getPreisProStunde(), start, ende);
+        if (gesamtpreis.compareTo(MAX_GESAMTPREIS) > 0) {
+            throw new BadRequestException("Der Gesamtpreis ist zu hoch, bitte einen kürzeren Zeitraum wählen.");
+        }
         Buchung buchung = new Buchung(parkplatz, benutzerRepository.getReferenceById(mieterId), start, ende,
-                berechnePreis(parkplatz.getPreisProStunde(), start, ende));
+                gesamtpreis);
         return BuchungResponse.von(buchungRepository.saveAndFlush(buchung));
     }
 

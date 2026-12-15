@@ -133,6 +133,16 @@ class BuchungServiceTest {
     }
 
     @Test
+    void zuHoherGesamtpreisWirdAbgelehnt() {
+        ReflectionTestUtils.setField(parkplatz, "preisProStunde", new BigDecimal("50000000.00"));
+
+        assertThatThrownBy(() -> service.buchen(BEN_ID, new BuchungRequest(10L, JETZT.plusHours(1),
+                JETZT.plusHours(3))))
+                .isInstanceOf(BadRequestException.class);
+        verify(buchungRepository, never()).saveAndFlush(any());
+    }
+
+    @Test
     void einnahmenSiehtNurDerBesitzer() {
         when(parkplatzRepository.findById(10L)).thenReturn(Optional.of(parkplatz));
         when(buchungRepository.summiereEinnahmen(10L)).thenReturn(new EinnahmenSumme(2, new BigDecimal("17.25")));
