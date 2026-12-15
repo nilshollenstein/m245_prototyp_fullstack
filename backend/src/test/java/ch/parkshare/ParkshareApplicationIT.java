@@ -8,7 +8,6 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.annotation.Import;
 import org.springframework.jdbc.core.JdbcTemplate;
 
-/** Prüft, dass die Anwendung startet, Flyway das Schema anlegt und Hibernate es validiert. */
 @SpringBootTest
 @Import(TestcontainersConfiguration.class)
 class ParkshareApplicationIT {

@@ -10,9 +10,7 @@ services:
     ports:
       - "${POSTGRES_PORT:-5432}:5432"
     volumes:
-      # Daten bleiben erhalten, auch wenn der Container gelöscht wird
       - db-data:/var/lib/postgresql/data
-    # Das Schema wird vom Backend per Flyway verwaltet (backend/src/main/resources/db)
 
 volumes:
   db-data:

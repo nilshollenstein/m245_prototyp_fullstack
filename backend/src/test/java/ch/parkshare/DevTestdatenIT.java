@@ -9,7 +9,6 @@ import org.springframework.context.annotation.Import;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
 
-/** Prüft, dass die Testdaten im Profil "dev" fehlerfrei geladen werden. */
 @SpringBootTest
 @ActiveProfiles("dev")
 @Import(TestcontainersConfiguration.class)

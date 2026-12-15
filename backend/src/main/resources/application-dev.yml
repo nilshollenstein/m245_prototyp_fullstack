@@ -1,4 +1,3 @@
-# Profil "dev": lädt zusätzlich die Testdaten (2 Benutzer, Parkplätze in Zürich, 2 Buchungen)
 spring:
   flyway:
     locations: classpath:db/migration,classpath:db/testdata

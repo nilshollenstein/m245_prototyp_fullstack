@@ -5,10 +5,6 @@ import org.springframework.boot.testcontainers.service.connection.ServiceConnect
 import org.springframework.context.annotation.Bean;
 import org.testcontainers.containers.PostgreSQLContainer;
 
-/**
- * Startet für die Integrationstests eine PostgreSQL-Datenbank in Docker
- * (gleiche Version wie in docker-compose.yml). Spring verbindet sich automatisch damit.
- */
 @TestConfiguration(proxyBeanMethods = false)
 public class TestcontainersConfiguration {
 

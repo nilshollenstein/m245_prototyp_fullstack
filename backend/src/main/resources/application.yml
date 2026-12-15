@@ -1,5 +1,3 @@
-# Konfiguration über Umgebungsvariablen (siehe ../.env.example).
-# Für die lokale Entwicklung wird zusätzlich die .env im Repo-Root gelesen, falls vorhanden.
 spring:
   application:
     name: parkshare-backend
@@ -10,7 +8,7 @@ spring:
     username: ${POSTGRES_USER:parkshare}
     password: ${POSTGRES_PASSWORD:parkshare}
     hikari:
-      # Alle Zeiten (auch CURRENT_TIMESTAMP in der DB) gelten als Schweizer Lokalzeit
+      # LocalDateTime und CURRENT_TIMESTAMP sollen dieselbe Lokalzeit meinen
       connection-init-sql: SET TIME ZONE 'Europe/Zurich'
   jpa:
     hibernate:
