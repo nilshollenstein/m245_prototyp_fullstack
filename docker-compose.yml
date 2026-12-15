@@ -12,8 +12,7 @@ services:
     volumes:
       # Daten bleiben erhalten, auch wenn der Container gelöscht wird
       - db-data:/var/lib/postgresql/data
-      # Skripte werden beim ersten Start in alphabetischer Reihenfolge ausgeführt
-      - ./database/init:/docker-entrypoint-initdb.d:ro
+    # Das Schema wird vom Backend per Flyway verwaltet (backend/src/main/resources/db)
 
 volumes:
   db-data:

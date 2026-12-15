@@ -1,0 +1,24 @@
+# Konfiguration über Umgebungsvariablen (siehe ../.env.example).
+# Für die lokale Entwicklung wird zusätzlich die .env im Repo-Root gelesen, falls vorhanden.
+spring:
+  application:
+    name: parkshare-backend
+  config:
+    import: optional:file:../.env[.properties]
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:parkshare}
+    username: ${POSTGRES_USER:parkshare}
+    password: ${POSTGRES_PASSWORD:parkshare}
+    hikari:
+      # Alle Zeiten (auch CURRENT_TIMESTAMP in der DB) gelten als Schweizer Lokalzeit
+      connection-init-sql: SET TIME ZONE 'Europe/Zurich'
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    locations: classpath:db/migration
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
