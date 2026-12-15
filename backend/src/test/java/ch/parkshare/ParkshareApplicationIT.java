@@ -26,7 +26,8 @@ class ParkshareApplicationIT {
 
     @Test
     void ohneDevProfilWerdenKeineTestdatenGeladen() {
-        Integer anzahlBenutzer = jdbcTemplate.queryForObject("SELECT count(*) FROM benutzer", Integer.class);
-        assertThat(anzahlBenutzer).isZero();
+        Integer testdatenMigrationen = jdbcTemplate.queryForObject(
+                "SELECT count(*) FROM flyway_schema_history WHERE version = '1.1'", Integer.class);
+        assertThat(testdatenMigrationen).isZero();
     }
 }
