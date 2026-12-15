@@ -93,3 +93,27 @@ erDiagram
 * Ein Parkplatz kann keine oder mehrere Buchungen haben (1:n).
 
 Wird ein Parkplatz entfernt, wird er nur auf `aktiv = false` gesetzt, damit alte Buchungen erhalten bleiben (Datenpersistenz). Die Einnahmen eines Parkplatzes sind die Summe von `gesamtpreis` seiner Buchungen und brauchen deshalb keine eigene Tabelle.
+
+## Datenbank lokal starten
+
+```bash
+docker compose up -d
+```
+
+Beim ersten Start werden die Tabellen aus `database/init/01_schema.sql` erstellt und die Testdaten aus `database/init/02_testdaten.sql` geladen. Alle Testbenutzer haben das Passwort `test1234`.
+
+| Einstellung | Wert |
+|---|---|
+| Host | `localhost` |
+| Port | `5432` |
+| Datenbank | `parkshare` |
+| Benutzer | `parkshare` |
+| Passwort | `parkshare` |
+
+Verbindung im Spring Boot Backend (`application.properties`):
+
+```properties
+spring.datasource.url=jdbc:postgresql://localhost:5432/parkshare
+spring.datasource.username=parkshare
+spring.datasource.password=parkshare
+```
