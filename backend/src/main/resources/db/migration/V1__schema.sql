@@ -1,5 +1,3 @@
--- Tabellen gemäss ER-Diagramm im README
-
 CREATE TABLE benutzer (
     id            BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     email         VARCHAR(255) NOT NULL UNIQUE,

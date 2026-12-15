@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: parkshare-backend
+  config:
+    import: optional:file:../.env[.properties]
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:${POSTGRES_PORT:5432}/${POSTGRES_DB:parkshare}
+    username: ${POSTGRES_USER:parkshare}
+    password: ${POSTGRES_PASSWORD:parkshare}
+    hikari:
+      # LocalDateTime und CURRENT_TIMESTAMP sollen dieselbe Lokalzeit meinen
+      connection-init-sql: SET TIME ZONE 'Europe/Zurich'
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    locations: classpath:db/migration
+  web:
+    locale: de_CH
+    locale-resolver: fixed
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+parkshare:
+  jwt:
+    secret: ${JWT_SECRET}
+    gueltigkeit: ${JWT_GUELTIGKEIT:24h}
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:3000}

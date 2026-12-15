@@ -94,13 +94,61 @@ erDiagram
 
 Wird ein Parkplatz entfernt, wird er nur auf `aktiv = false` gesetzt, damit alte Buchungen erhalten bleiben (Datenpersistenz). Die Einnahmen eines Parkplatzes sind die Summe von `gesamtpreis` seiner Buchungen und brauchen deshalb keine eigene Tabelle.
 
-## Datenbank lokal starten
+## Backend starten
+
+Voraussetzungen: Docker. Für den lokalen Start ohne Docker zusätzlich ein JDK 21 oder neuer.
+
+Zuerst die Umgebungsvariablen anlegen und in `.env` einen eigenen `JWT_SECRET` (mindestens 32 Zeichen) eintragen:
 
 ```bash
-docker compose up -d
+cp .env.example .env
 ```
 
-Beim ersten Start werden die Tabellen aus `database/init/01_schema.sql` erstellt und die Testdaten aus `database/init/02_testdaten.sql` geladen. Alle Testbenutzer haben das Passwort `test1234`.
+### Mit Docker Compose (Datenbank und Backend)
+
+```bash
+docker compose up -d --build
+```
+
+- API: http://localhost:8080/api
+- Swagger UI: http://localhost:8080/swagger-ui.html
+- API-Dokumentation für das Frontend: [docs/API.md](docs/API.md)
+
+Das Backend legt das Schema beim Start mit Flyway an (`backend/src/main/resources/db/migration`). Im Profil `dev` (Standard in Docker Compose) kommen Testdaten dazu: zwei Benutzer, fünf Parkplätze in Zürich und zwei Buchungen.
+
+| Testbenutzer | Passwort |
+|---|---|
+| `anna@example.com` | `test1234` |
+| `ben@example.com` | `test1234` |
+
+Ist Port 8080 belegt oder von Windows reserviert (`netsh interface ipv4 show excludedportrange protocol=tcp`), in `.env` z. B. `BACKEND_PORT=9080` setzen.
+
+Datenbank komplett zurücksetzen (löscht alle Daten):
+
+```bash
+docker compose down -v
+```
+
+### Lokal (nur die Datenbank in Docker)
+
+```bash
+docker compose up -d db
+cd backend
+./mvnw spring-boot:run -Dspring-boot.run.profiles=dev
+```
+
+Das Backend liest die `.env` im Repo-Root automatisch.
+
+### Tests
+
+```bash
+cd backend
+./mvnw verify
+```
+
+Die Integrationstests starten mit Testcontainers eine eigene PostgreSQL-Datenbank, Docker muss also laufen.
+
+### Datenbank-Verbindung
 
 | Einstellung | Wert |
 |---|---|
@@ -109,11 +157,3 @@ Beim ersten Start werden die Tabellen aus `database/init/01_schema.sql` erstellt
 | Datenbank | `parkshare` |
 | Benutzer | `parkshare` |
 | Passwort | `parkshare` |
-
-Verbindung im Spring Boot Backend (`application.properties`):
-
-```properties
-spring.datasource.url=jdbc:postgresql://localhost:5432/parkshare
-spring.datasource.username=parkshare
-spring.datasource.password=parkshare
-```
