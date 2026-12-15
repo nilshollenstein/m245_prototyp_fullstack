@@ -72,6 +72,25 @@ class AuthIT {
     }
 
     @Test
+    void passwortUeber72BytesLiefert400() throws Exception {
+        String passwort = "ä".repeat(37);
+        mockMvc.perform(post("/api/auth/registrieren").contentType(MediaType.APPLICATION_JSON).content("""
+                        {"email": "carla@test.ch", "passwort": "%s", "vorname": "Carla", "nachname": "Meier"}
+                        """.formatted(passwort)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.fehler.passwort").exists());
+    }
+
+    @Test
+    void loginMitPasswortUeber72BytesLiefert401() throws Exception {
+        registriereBenutzer("dora@test.ch");
+
+        mockMvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"email\": \"dora@test.ch\", \"passwort\": \"%s\"}".formatted("ä".repeat(37))))
+                .andExpect(status().isUnauthorized());
+    }
+
+    @Test
     void falschesPasswortLiefert401() throws Exception {
         mockMvc.perform(post("/api/auth/login").contentType(MediaType.APPLICATION_JSON)
                         .content("{\"email\": \"niemand@test.ch\", \"passwort\": \"falsch\"}"))
@@ -109,6 +128,13 @@ class AuthIT {
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.components.securitySchemes.bearerAuth.scheme").value("bearer"))
                 .andExpect(jsonPath("$.paths['/api/auth/me'].get.parameters").doesNotExist());
+    }
+
+    private void registriereBenutzer(String email) throws Exception {
+        mockMvc.perform(post("/api/auth/registrieren").contentType(MediaType.APPLICATION_JSON).content("""
+                        {"email": "%s", "passwort": "geheim123", "vorname": "Test", "nachname": "Person"}
+                        """.formatted(email)))
+                .andExpect(status().isCreated());
     }
 
     private String login(String email, String passwort) throws Exception {

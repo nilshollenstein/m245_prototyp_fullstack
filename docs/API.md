@@ -108,7 +108,7 @@ Request (`RegistrierenRequest`):
 ```
 
 - `email`: gültige E-Mail, max. 255 Zeichen. Wird in Kleinbuchstaben gespeichert.
-- `passwort`: 8–72 Zeichen
+- `passwort`: mindestens 8 Zeichen und höchstens 72 Bytes (UTF-8, Umlaute zählen doppelt, BCrypt-Grenze)
 - `vorname`, `nachname`: Pflichtfelder, je max. 100 Zeichen
 
 Response `201` (`AuthResponse`):
