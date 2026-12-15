@@ -1,0 +1,3 @@
+parkshare:
+  jwt:
+    secret: test-secret-nur-fuer-automatisierte-tests-0123456789
