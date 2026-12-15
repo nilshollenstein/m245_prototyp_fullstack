@@ -16,6 +16,9 @@ spring:
     open-in-view: false
   flyway:
     locations: classpath:db/migration
+  web:
+    locale: de_CH
+    locale-resolver: fixed
 
 springdoc:
   swagger-ui:

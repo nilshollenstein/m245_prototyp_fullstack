@@ -34,11 +34,12 @@ class GlobalExceptionHandlerTest {
     @Test
     void validierungsfehlerLiefern400MitFeldern() throws Exception {
         mockMvc.perform(post("/test/validierung").contentType(MediaType.APPLICATION_JSON)
+                        .header("Accept-Language", "en")
                         .content("{\"name\": \"\", \"preis\": -1}"))
                 .andExpect(status().isBadRequest())
                 .andExpect(content().contentType(MediaType.APPLICATION_PROBLEM_JSON))
                 .andExpect(jsonPath("$.status").value(400))
-                .andExpect(jsonPath("$.fehler.name").exists())
+                .andExpect(jsonPath("$.fehler.name").value("darf nicht leer sein"))
                 .andExpect(jsonPath("$.fehler.preis").exists());
     }
 
